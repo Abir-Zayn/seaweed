@@ -30,9 +30,12 @@ INSTALLED_APPS = [
     # Third-party
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',  # enables refresh token blacklisting
     'corsheaders',
     'django_filters',
     'drf_spectacular',
+
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -72,6 +75,8 @@ DATABASES = {
     'default': env.db('DATABASE_URL', default='sqlite:///db.sqlite3')
 }
 
+
+AUTH_USER_MODEL = 'accounts.User'
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
